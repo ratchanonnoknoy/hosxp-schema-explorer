@@ -64,7 +64,6 @@ export HOS_DB=hos
 hosxp/
 ├── hos_desc.py     # สคริปต์หลัก
 ├── sql/            # query ที่ใช้บ่อย
-├── docs/           # screenshot
 └── README.md
 ```
 
