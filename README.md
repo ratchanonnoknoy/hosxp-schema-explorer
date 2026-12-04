@@ -1,27 +1,28 @@
 # HOSxP Schema Explorer
 
-เครื่องมือ CLI สำหรับ "แกะ" โครงสร้างตารางฐานข้อมูล HOSxP ในเทอร์มินัล
-ใช้ได้เมื่อไม่มี data dictionary: ดู field, type, key, index, comment และค่าตัวอย่างได้ในคำสั่งเดียว
+A CLI tool for exploring and reverse engineering HOSxP database table structures directly from the terminal.
+
+Designed for environments without a data dictionary, it allows you to inspect field names, data types, keys, indexes, comments, and sample values in a single command.
 
 ## Overview
 
-Reverse-engineered the HOSxP database schema using SQL `DESCRIBE` / `information_schema` queries,
-analyzing 2,528+ tables and 1M+ patient records without a data dictionary,
-saving THB 300,000 in training costs.
+Reverse-engineered the HOSxP database schema using SQL `DESCRIBE` and `information_schema` queries, analyzing 2,528+ tables and 1M+ patient records without a data dictionary, saving over THB 300,000 in training costs.
 
 ## Features
 
-- แสดงโครงสร้างตาราง: ชื่อฟิลด์, ชนิดข้อมูล, Key, Null, Comment
-- ไฮไลต์ Primary Key (เหลือง) และคีย์ที่ใช้ join บ่อย เช่น `hn`, `vn`, `an`, `cid` (ม่วง)
-- แสดงค่าตัวอย่างของแต่ละฟิลด์ ช่วยเดาความหมายของชื่อย่อ
-- แสดง Index และจำนวนแถวโดยประมาณ
-- ถ้าพิมพ์ชื่อตารางผิด จะแนะนำตารางที่ชื่อใกล้เคียง
-- โหมด `--no-sample` ซ่อนข้อมูลผู้ป่วยเวลาแชร์หน้าจอ
+- **Table Structure Inspection:** Displays field names, data types, keys, NULL constraints, and comments.
+- **Key Highlighting:** Highlights Primary Keys in yellow and commonly used join keys such as `hn`, `vn`, `an`, and `cid` in purple.
+- **Sample Values:** Displays sample values for each field to help identify the meaning of abbreviated column names.
+- **Index & Row Count:** Displays table indexes and estimated row counts.
+- **Smart Table Suggestions:** Suggests similarly named tables when an incorrect table name is entered.
+- **Privacy Mode:** The `--no-sample` option hides patient data when sharing your screen or presenting the tool.
 
 ## Requirements
 
 - Python 3.9+
-- MySQL / MariaDB ของ HOSxP (สิทธิ์อ่านอย่างเดียวก็พอ)
+- MySQL / MariaDB database running HOSxP (read-only access is sufficient).
+
+Install the required dependencies:
 
 ```bash
 pip install pandas sqlalchemy pymysql rich
@@ -29,7 +30,7 @@ pip install pandas sqlalchemy pymysql rich
 
 ## Configuration
 
-แก้ค่าเชื่อมต่อด้านบนของสคริปต์ หรือใช้ environment variable (แนะนำ):
+Configure the database connection by editing the settings at the top of the script or, preferably, by using environment variables:
 
 ```bash
 export HOS_HOST=127.0.0.1
@@ -38,26 +39,27 @@ export HOS_PASSWORD=your_password
 export HOS_DB=hos
 ```
 
-> ⚠️ อย่า commit รหัสผ่านจริงลง GitHub และควรใช้ user ที่มีสิทธิ์ `SELECT` เท่านั้น
+> ⚠️ Never commit actual database passwords to GitHub. It is recommended to use a database account with `SELECT` privileges only.
 
 ## Usage
 
-### 1. สำรวจโครงสร้างตารางด้วย Python CLI
-รันคำสั่งตามด้วยชื่อตาราง HOSxP ที่ต้องการตรวจสอบ:
+### 1. Explore Database Tables Using the Python CLI
+
+Run the script to inspect HOSxP database tables:
 
 ```bash
-# ดูโครงสร้างตารางพร้อมค่าตัวอย่าง (Sample)
+# Display table structure along with sample values
 python hos_desc.py
 
-# โหมดซ่อนข้อมูลผู้ป่วย (แนะนำเมื่อแชร์หน้าจอหรือนำเสนอ)
+# Hide patient data (recommended when sharing your screen or presenting)
 python hos_desc.py --no-sample
 ```
 
-### SQL
+### SQL Queries
 
-1. เปิดไฟล์ `.sql` ของ query ที่ต้องการ
-2. แก้ชื่อตารางหรือเงื่อนไข
-3. รันใน SQL editor
+1. Open the `.sql` file containing the query you want to use.
+2. Modify the table names or query conditions as needed.
+3. Execute the query in your preferred SQL editor.
 
 ## Example Output
 
@@ -65,16 +67,16 @@ python hos_desc.py --no-sample
 
 ## Privacy & Security
 
-- คอลัมน์ Sample ดึงข้อมูลจริง (ชื่อ, เลขบัตรประชาชน ฯลฯ) ห้ามแคปหน้าจอ/แชร์โดยไม่ใช้ `--no-sample`
-- ภาพตัวอย่างใน README ต้องเป็นข้อมูลที่ปิดบังแล้ว หรือรันด้วย `--no-sample`
-- ห้ามอัปโหลดข้อมูลผู้ป่วยจริงหรือ dump ฐานข้อมูลขึ้น repo สาธารณะ (PDPA)
+- The Sample column retrieves actual database values, which may include sensitive patient information such as names and national identification numbers. Never capture or share screenshots containing this information without enabling `--no-sample`.
+- Images used in the README must contain anonymized data or be generated using `--no-sample`.
+- Never upload actual patient data or database dumps to a public repository. Ensure compliance with Thailand's Personal Data Protection Act (PDPA).
 
 ## Project Structure
 
-```
+```text
 hosxp/
-├── hos_desc.py     # สคริปต์หลัก
-├── sql/            # query ที่ใช้บ่อย
+├── hos_desc.py     # Main CLI script
+├── sql/            # Frequently used SQL queries
 └── README.md
 ```
 
