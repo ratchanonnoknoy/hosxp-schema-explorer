@@ -1,12 +1,6 @@
-# HOSxP Schema Explorer
-
-A CLI tool for exploring and reverse engineering HOSxP database table structures directly from the terminal.
-
-Designed for environments without a data dictionary, it allows you to inspect field names, data types, keys, indexes, comments, and sample values in a single command.
-
 ## Overview
 
-Reverse-engineered the HOSxP database schema using SQL `DESCRIBE` and `information_schema` queries, analyzing 2,528+ tables and 1M+ patient records without a data dictionary, saving over THB 300,000 in training costs.
+HOSxP is a hospital information system (HIS), commonly known as an Electronic Health Record (EHR) system, developed in Thailand in 1999. It is widely used in hospitals across Thailand, serving over 300 hospitals.
 
 ## Features
 
