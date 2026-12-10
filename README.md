@@ -23,3 +23,9 @@ This project aims to simplify data retrieval and reporting without the need for 
 3. Copy the SQL script.
 4. Paste it into your SQL Editor.
 5. Click **Run** to execute the query.
+
+## Preview
+
+<p align="center">
+  <img src="https://res.cloudinary.com/dpa96jvla/image/upload/v1791078630/og_image_1_wl8txl.png" width="100%" alt="MOPH Open Data Dashboard" />
+</p>
