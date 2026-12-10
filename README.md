@@ -7,7 +7,7 @@ This project aims to simplify data retrieval and reporting without the need for 
 
 ## Features
 
-- Includes 6 ready-to-use SQL scripts.
+- Includes 8 ready-to-use SQL scripts.
 - Based on real-world requirements from doctors and nurses.
 - Easy to copy and execute.
 - Helps simplify data retrieval and reporting.
@@ -16,6 +16,8 @@ This project aims to simplify data retrieval and reporting without the need for 
 ## Technologies Used
 
 - SQL
+- HOSxP
+  
 ## How to Use
 
 1. Navigate to the `sql` folder.
