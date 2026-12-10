@@ -16,8 +16,6 @@ This project aims to simplify data retrieval and reporting without the need for 
 ## Technologies Used
 
 - SQL
-- Python
-
 ## How to Use
 
 1. Navigate to the `sql` folder.
