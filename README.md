@@ -29,5 +29,5 @@ This project aims to simplify data retrieval and reporting without the need for 
 ## Preview
 
 <p align="center">
-  <img src="https://res.cloudinary.com/dpa96jvla/image/upload/v1791078630/og_image_1_wl8txl.png" width="100%" alt="MOPH Open Data Dashboard" />
+  <img src="https://res.cloudinary.com/dpa96jvla/image/upload/v1793495818/%E0%B8%AA%E0%B8%81%E0%B8%A3%E0%B8%B5%E0%B8%99%E0%B8%8A%E0%B9%87%E0%B8%AD%E0%B8%95_2026-11-01_081046_s69bi9.png" width="100%" alt="MOPH Open Data Dashboard" />
 </p>
